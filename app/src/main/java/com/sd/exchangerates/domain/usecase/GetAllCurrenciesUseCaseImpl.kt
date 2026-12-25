@@ -1,12 +1,12 @@
 package com.sd.exchangerates.domain.usecase
 
+import android.util.Log
 import com.sd.exchangerates.domain.model.RateResponse
 import com.sd.exchangerates.domain.model.toRateResponse
 import com.sd.exchangerates.domain.repository.DataStorageRepository
 import com.sd.exchangerates.domain.repository.DatabaseRepository
 import com.sd.exchangerates.domain.repository.NetworkRepository
 import com.sd.exchangerates.util.toDate
-import com.sd.exchangerates.util.toFormattedString
 import com.sd.exchangerates.util.toStringAsLocalDate
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
@@ -18,7 +18,8 @@ class GetAllCurrenciesUseCaseImpl @Inject constructor(
     private val dataStorageRepository: DataStorageRepository,
 ) : GetAllCurrenciesUseCase {
 
-    override suspend fun invoke(): RateResponse? {
+    override suspend fun invoke(force: Boolean): RateResponse? {
+        if (force) return updateValuteInDb()
         val valuteFromDB = databaseRepository.getRateFromDB()
         val createRequest = dataStorageRepository.createRequestToBE.first()
         val currentDate = LocalDate.now()
@@ -36,6 +37,7 @@ class GetAllCurrenciesUseCaseImpl @Inject constructor(
     }
 
     private suspend fun updateValuteInDb(): RateResponse? {
+        Log.d("MyLog", "updateValuteInD")
         val valuteFromNetwork = networkRepository.getCurrenciesFromBE()
         valuteFromNetwork?.let { databaseRepository.insertValutes(valuteFromNetwork) }
         return valuteFromNetwork.toRateResponse()

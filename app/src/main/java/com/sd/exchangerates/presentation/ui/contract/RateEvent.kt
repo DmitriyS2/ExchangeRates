@@ -1,7 +1,5 @@
 package com.sd.exchangerates.presentation.ui.contract
 
-import androidx.compose.ui.graphics.Color
-import com.sd.exchangerates.domain.dto.Rate
 import com.sd.exchangerates.domain.dto.Valute
 
 sealed interface RateEvent {
@@ -34,4 +32,5 @@ sealed interface RateEvent {
 
     data object OnClickSwap : RateEvent
     data object OnClickDoneKeyboard : RateEvent
+    data object OnClickRefresh : RateEvent
 }

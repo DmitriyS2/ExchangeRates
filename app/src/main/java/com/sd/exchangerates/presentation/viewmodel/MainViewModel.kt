@@ -56,7 +56,7 @@ class MainViewModel @Inject constructor(
 
     fun handleEvent(event: RateEvent) {
         when (event) {
-            RateEvent.OnRetryClick -> getData()
+            RateEvent.OnRetryClick -> getData(true)
 
             is RateEvent.OnChangeSumma -> setBaseAmount(event.newSumma)
 
@@ -84,13 +84,15 @@ class MainViewModel @Inject constructor(
             RateEvent.OnClickSwap -> swap()
 
             RateEvent.OnClickDoneKeyboard -> checkAmount()
+
+            RateEvent.OnClickRefresh -> getData(true)
         }
     }
 
-    private fun getData() {
+    private fun getData(force:Boolean = false) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true) }
-            val rateResponse: RateResponse? = getAllCurrenciesUseCase()
+            val rateResponse: RateResponse? = getAllCurrenciesUseCase(force)
             val date = dataStorageRepository.dateResponseFromBE.first()
             val dateRequest = dataStorageRepository.createRequestToBE.first()
             Log.d("MyLog", "dateResp=$date")

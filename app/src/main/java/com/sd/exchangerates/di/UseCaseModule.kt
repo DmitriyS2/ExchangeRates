@@ -13,5 +13,5 @@ import javax.inject.Singleton
 interface UseCaseModule {
     @Binds
     @Singleton
-    fun bindsUseCase(impl: GetAllCurrenciesUseCaseImpl): GetAllCurrenciesUseCase
+    fun bindsAllCurrenciesUseCase(impl: GetAllCurrenciesUseCaseImpl): GetAllCurrenciesUseCase
 }

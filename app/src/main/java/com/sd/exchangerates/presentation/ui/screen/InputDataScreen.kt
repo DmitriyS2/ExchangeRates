@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -17,6 +18,7 @@ import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,6 +33,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -68,19 +71,29 @@ fun InputDataScreen(
             Text(text = stringResource(R.string.rate_on_date_short, state.date))
         },
         actions = {
-            IconButton(
-                enabled = !state.loading,
-                onClick = {
-
-                },
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = Color.Yellow,
-                    contentColor = Color.Gray,
-                    disabledContentColor = Color.LightGray,
+            if (!state.loading) {
+                IconButton(
+                    onClick = {
+                        onEvent(RateEvent.OnClickRefresh)
+                    },
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = Color.Yellow,
+                        contentColor = Color.Gray,
+                        disabledContentColor = Color.LightGray,
+                    )
                 )
-            )
-            {
-                Icon(Icons.Default.Refresh, contentDescription = "refresh")
+                {
+                    Icon(Icons.Default.Refresh, contentDescription = "refresh")
+                }
+            } else {
+                CircularProgressIndicator(
+                    modifier = Modifier.padding(end=4.dp).size(36.dp),
+                    color = Color.Yellow,
+                    strokeWidth = 4.dp,
+                    strokeCap = StrokeCap.Round,
+               //     trackColor = Color.Black,
+              //      gapSize = 20.dp
+                )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
@@ -91,7 +104,7 @@ fun InputDataScreen(
     )
 
     when {
-        state.loading -> LoadingScreen()
+   //     state.loading -> LoadingScreen()
 
         state.error -> ErrorScreen { onEvent(RateEvent.OnRetryClick) }
 
