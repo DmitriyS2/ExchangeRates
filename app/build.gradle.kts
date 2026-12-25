@@ -9,7 +9,12 @@ plugins {
 
 android {
     namespace = "com.sd.exchangerates"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+  //  compileSdk = 37
 
     defaultConfig {
         applicationId = "com.sd.exchangerates"

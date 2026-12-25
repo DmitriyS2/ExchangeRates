@@ -1,7 +1,6 @@
 package com.sd.exchangerates.presentation.ui.screen
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,7 +9,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
@@ -21,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
@@ -41,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sd.exchangerates.R
 import com.sd.exchangerates.presentation.ui.components.AddCurrencyMenu
+import com.sd.exchangerates.presentation.ui.components.AmountInputTransformation
+import com.sd.exchangerates.presentation.ui.components.AmountOutputTransformation
 import com.sd.exchangerates.presentation.ui.contract.RateEvent
 import com.sd.exchangerates.presentation.ui.contract.RateState
 
@@ -49,6 +54,7 @@ import com.sd.exchangerates.presentation.ui.contract.RateState
 fun InputDataScreen(
     state: RateState,
     onEvent: (RateEvent) -> Unit,
+    stateAmount: TextFieldState,
 ) {
 
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -58,12 +64,29 @@ fun InputDataScreen(
         title = {
             Text(text = stringResource(R.string.input_sum), fontSize = 24.sp)
         },
+        subtitle = {
+            Text(text = stringResource(R.string.rate_on_date_short, state.date))
+        },
+        actions = {
+            IconButton(
+                enabled = !state.loading,
+                onClick = {
+
+                },
+                colors = IconButtonDefaults.iconButtonColors(
+                    containerColor = Color.Yellow,
+                    contentColor = Color.Gray,
+                    disabledContentColor = Color.LightGray,
+                )
+            )
+            {
+                Icon(Icons.Default.Refresh, contentDescription = "refresh")
+            }
+        },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = Color.LightGray,
-            scrolledContainerColor = Color.White,
-            navigationIconContentColor = Color.White,
-            titleContentColor = Color.White,
-            actionIconContentColor = Color.White
+            titleContentColor = Color.Black,
+            subtitleContentColor = Color.Black,
         )
     )
 
@@ -76,32 +99,31 @@ fun InputDataScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 50.dp),
-                verticalArrangement = Arrangement.Center
+                    //       .imePadding()
+                    .padding(horizontal = 50.dp)
+                    .padding(top = 90.dp),
             ) {
+
                 Text(
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.End,
                     text = stringResource(R.string.from),
                     color = Color.White
                 )
+
                 OutlinedTextField(
-                    value = state.baseAmount,
+                    state = stateAmount,
                     textStyle = TextStyle.Default.copy(
                         fontSize = 28.sp,
                         textAlign = TextAlign.Center
                     ),
-                    onValueChange = { newText ->
-                        onEvent(RateEvent.OnChangeSumma(newText))
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    keyboardActions = KeyboardActions(onDone = {
+                    onKeyboardAction = {
                         onEvent(RateEvent.OnClickDoneKeyboard)
                         keyboardController?.hide()
                         focusManager.clearFocus()
-                    }),
+                    },
                     placeholder = {
                         Text(text = stringResource(R.string.enter_sum), fontSize = 12.sp)
                     },
@@ -122,24 +144,26 @@ fun InputDataScreen(
                             color = Color.Gray
                         )
                     },
-                    singleLine = true,
                     leadingIcon = {
-                        if (state.isErrorAmount)
+                        if (state.isErrorAmount) {
                             Icon(
                                 Icons.Default.Warning,
                                 "errorSumma",
                                 tint = MaterialTheme.colorScheme.error
                             )
+                        }
                     },
-                    colors = TextFieldDefaults.colors(
+                    colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.Black,
                         unfocusedTextColor = Color.Black,
-                        //     focusedContainerColor = Color.LightGray,
                         unfocusedContainerColor = Color.LightGray,
                         errorCursorColor = Color.Red,
                         focusedLabelColor = Color.Red,
                         unfocusedLabelColor = Color.Red
                     ),
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    outputTransformation = AmountOutputTransformation(),
+                    inputTransformation = AmountInputTransformation()
                 )
 
 // BASE VALUTE
@@ -186,6 +210,7 @@ fun InputDataScreen(
                         },
                         colors = TextFieldDefaults.colors(
                             disabledTextColor = Color.White,
+                            focusedContainerColor = Color.LightGray,
                             unfocusedTextColor = Color.LightGray,
                             unfocusedContainerColor = Color.LightGray,
                             disabledTrailingIconColor = Color.Gray,
@@ -196,19 +221,13 @@ fun InputDataScreen(
                         currencies = state.allBaseCurrency,
                         onDismissRequest = {
                             onEvent.invoke(
-                                RateEvent.OnChangeBaseValuteMenuVisibility(
-                                    false
-                                )
+                                RateEvent.OnChangeBaseValuteMenuVisibility(false)
                             )
                         },
                         onClickCurrency = { valute ->
                             onEvent.invoke(RateEvent.OnChangeBaseValute(valute))
                         }
                     )
-//                    AddBaseCurrency(
-//                        onEvent = onEvent,
-//                        state = state,
-//                    )
                 }
 
                 IconButton(
@@ -230,7 +249,7 @@ fun InputDataScreen(
                 Text(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 20.dp),
+                        .padding(top = 10.dp),
                     textAlign = TextAlign.End,
                     text = stringResource(R.string.to),
                     color = Color.White
@@ -276,6 +295,7 @@ fun InputDataScreen(
                         },
                         colors = TextFieldDefaults.colors(
                             disabledTextColor = Color.White,
+                            focusedContainerColor = Color.LightGray,
                             unfocusedTextColor = Color.LightGray,
                             unfocusedContainerColor = Color.LightGray,
                             disabledTrailingIconColor = Color.Gray,
@@ -286,19 +306,13 @@ fun InputDataScreen(
                         currencies = state.allResultCurrency,
                         onDismissRequest = {
                             onEvent.invoke(
-                                RateEvent.OnChangeResultValuteMenuVisibility(
-                                    false
-                                )
+                                RateEvent.OnChangeResultValuteMenuVisibility(false)
                             )
                         },
                         onClickCurrency = { valute ->
                             onEvent.invoke(RateEvent.OnChangeResultValute(valute))
                         }
                     )
-//                    AddResultCurrency(
-//                        onEvent = onEvent,
-//                        state = state,
-//                    )
                 }
 
                 Text(
@@ -336,5 +350,5 @@ fun InputDataScreen(
 @Preview(showBackground = true)
 @Composable
 fun PreviewInputDataScreen() {
-    InputDataScreen(state = RateState()) { }
+    InputDataScreen(state = RateState(date = "01.01.2000"), { }, TextFieldState())
 }

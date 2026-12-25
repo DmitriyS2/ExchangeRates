@@ -22,6 +22,7 @@ fun InputDataFeature(
     InputDataScreen(
         state = state.value,
         onEvent = vm::handleEvent,
+        stateAmount = vm.amountFieldState,
     )
 
     LaunchedEffect(Unit) {

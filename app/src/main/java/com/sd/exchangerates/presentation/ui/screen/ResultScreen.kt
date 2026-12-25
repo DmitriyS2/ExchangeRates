@@ -45,10 +45,8 @@ fun ResultScreen(
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = Color.LightGray,
-            scrolledContainerColor = Color.LightGray,
-            navigationIconContentColor = Color.White,
-            titleContentColor = Color.White,
-            actionIconContentColor = Color.White
+            navigationIconContentColor = Color.Black,
+            titleContentColor = Color.Black,
         ),
         navigationIcon = {
             IconButton(onClick = {

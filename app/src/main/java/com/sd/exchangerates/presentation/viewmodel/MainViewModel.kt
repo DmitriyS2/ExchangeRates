@@ -1,6 +1,8 @@
 package com.sd.exchangerates.presentation.viewmodel
 
 import android.util.Log
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sd.exchangerates.domain.dto.Valute
@@ -37,8 +39,19 @@ class MainViewModel @Inject constructor(
     private val _effect = MutableSharedFlow<RateEffect>()
     val effect: SharedFlow<RateEffect> = _effect.asSharedFlow()
 
+    val amountFieldState = TextFieldState()
+
     init {
         getData()
+        viewModelScope.launch {
+            snapshotFlow { amountFieldState.text.toString() }
+                .collect { rawText ->
+                    // rawText — только цифры, без пробелов
+                //    val amount = rawText.toLongOrNull() ?: 0L
+                    _state.update { it.copy(baseAmount = rawText) }
+                        //        validateAmount(rawText)
+                }
+        }
     }
 
     fun handleEvent(event: RateEvent) {
