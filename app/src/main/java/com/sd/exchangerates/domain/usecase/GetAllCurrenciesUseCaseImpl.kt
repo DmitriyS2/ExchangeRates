@@ -1,6 +1,5 @@
 package com.sd.exchangerates.domain.usecase
 
-import android.util.Log
 import com.sd.exchangerates.domain.model.RateResponse
 import com.sd.exchangerates.domain.model.toRateResponse
 import com.sd.exchangerates.domain.repository.DataStorageRepository
@@ -37,9 +36,9 @@ class GetAllCurrenciesUseCaseImpl @Inject constructor(
     }
 
     private suspend fun updateValuteInDb(): RateResponse? {
-        Log.d("MyLog", "updateValuteInD")
         val valuteFromNetwork = networkRepository.getCurrenciesFromBE()
-        valuteFromNetwork?.let { databaseRepository.insertValutes(valuteFromNetwork) }
-        return valuteFromNetwork.toRateResponse()
+        val result = valuteFromNetwork?.also { databaseRepository.insertValutes(valuteFromNetwork) }
+            ?: databaseRepository.getRateFromDB()
+        return result.toRateResponse()
     }
 }
