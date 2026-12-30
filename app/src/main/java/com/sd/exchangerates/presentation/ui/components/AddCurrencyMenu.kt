@@ -40,12 +40,7 @@ fun AddCurrencyMenu(
             offset = DpOffset((200).dp, (-10).dp),
             properties = PopupProperties(focusable = false),
             onDismissRequest = onDismissRequest,
-//        scrollState = TODO(),
-//        shape = TODO(),
-//        containerColor = TODO(),
-//        tonalElevation = TODO(),
-//      shadowElevation = 3.dp,//TODO(),
-            border = BorderStroke(width = 2.dp, color = Color.Black)//TODO(),
+            border = BorderStroke(width = 2.dp, color = Color.Black),
         ) {
             currencies.forEach { valute ->
                 DropdownMenuItem(

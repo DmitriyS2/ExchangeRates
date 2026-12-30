@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -25,7 +24,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
@@ -51,6 +49,7 @@ import com.sd.exchangerates.presentation.ui.components.AmountInputTransformation
 import com.sd.exchangerates.presentation.ui.components.AmountOutputTransformation
 import com.sd.exchangerates.presentation.ui.contract.RateEvent
 import com.sd.exchangerates.presentation.ui.contract.RateState
+import com.sd.exchangerates.presentation.ui.theme.ExchangeRatesTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,9 +76,7 @@ fun InputDataScreen(
                         onEvent(RateEvent.OnClickRefresh)
                     },
                     colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = Color.Yellow,
-                        contentColor = Color.Gray,
-                        disabledContentColor = Color.LightGray,
+                        containerColor = MaterialTheme.colorScheme.primary,
                     )
                 )
                 {
@@ -87,24 +84,22 @@ fun InputDataScreen(
                 }
             } else {
                 CircularProgressIndicator(
-                    modifier = Modifier.padding(end=4.dp).size(36.dp),
-                    color = Color.Yellow,
+                    modifier = Modifier
+                        .padding(end = 4.dp)
+                        .size(36.dp),
+                    color = MaterialTheme.colorScheme.primary,
                     strokeWidth = 4.dp,
                     strokeCap = StrokeCap.Round,
-               //     trackColor = Color.Black,
-              //      gapSize = 20.dp
                 )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.LightGray,
-            titleContentColor = Color.Black,
-            subtitleContentColor = Color.Black,
+            containerColor = MaterialTheme.colorScheme.background,
         )
     )
 
     when {
-   //     state.loading -> LoadingScreen()
+        //     state.loading -> LoadingScreen()
 
         state.error -> ErrorScreen { onEvent(RateEvent.OnRetryClick) }
 
@@ -113,7 +108,7 @@ fun InputDataScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     //       .imePadding()
-                    .padding(horizontal = 50.dp)
+                    .padding(horizontal = 16.dp)
                     .padding(top = 90.dp),
             ) {
 
@@ -166,14 +161,6 @@ fun InputDataScreen(
                             )
                         }
                     },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.Black,
-                        unfocusedTextColor = Color.Black,
-                        unfocusedContainerColor = Color.LightGray,
-                        errorCursorColor = Color.Red,
-                        focusedLabelColor = Color.Red,
-                        unfocusedLabelColor = Color.Red
-                    ),
                     lineLimits = TextFieldLineLimits.SingleLine,
                     outputTransformation = AmountOutputTransformation(),
                     inputTransformation = AmountInputTransformation()
@@ -222,11 +209,9 @@ fun InputDataScreen(
                             }
                         },
                         colors = TextFieldDefaults.colors(
-                            disabledTextColor = Color.White,
                             focusedContainerColor = Color.LightGray,
                             unfocusedTextColor = Color.LightGray,
                             unfocusedContainerColor = Color.LightGray,
-                            disabledTrailingIconColor = Color.Gray,
                         ),
                     )
                     AddCurrencyMenu(
@@ -246,8 +231,7 @@ fun InputDataScreen(
                 IconButton(
                     modifier = Modifier.padding(top = 8.dp),
                     colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = Color.Yellow,
-                        contentColor = Color.Gray
+                        containerColor = MaterialTheme.colorScheme.primary,
                     ),
                     onClick = {
                         onEvent(RateEvent.OnClickSwap)
@@ -307,11 +291,9 @@ fun InputDataScreen(
                             }
                         },
                         colors = TextFieldDefaults.colors(
-                            disabledTextColor = Color.White,
                             focusedContainerColor = Color.LightGray,
                             unfocusedTextColor = Color.LightGray,
                             unfocusedContainerColor = Color.LightGray,
-                            disabledTrailingIconColor = Color.Gray,
                         ),
                     )
                     AddCurrencyMenu(
@@ -346,10 +328,6 @@ fun InputDataScreen(
                         .fillMaxWidth()
                         .padding(top = 20.dp)
                         .height(50.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Yellow,
-                        contentColor = Color.Gray
-                    ),
                     onClick = {
                         onEvent(RateEvent.OnClickButtonChange)
                     }) {
@@ -363,5 +341,7 @@ fun InputDataScreen(
 @Preview(showBackground = true)
 @Composable
 fun PreviewInputDataScreen() {
-    InputDataScreen(state = RateState(date = "01.01.2000"), { }, TextFieldState())
+    ExchangeRatesTheme {
+        InputDataScreen(state = RateState(date = "01.01.2000"), { }, TextFieldState())
+    }
 }

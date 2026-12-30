@@ -15,7 +15,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,11 +42,6 @@ fun ResultScreen(
         title = {
             Text(text = stringResource(R.string.result))
         },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.LightGray,
-            navigationIconContentColor = Color.Black,
-            titleContentColor = Color.Black,
-        ),
         navigationIcon = {
             IconButton(onClick = {
                 onEvent(RateEvent.OnClickBackFromResult)
@@ -66,39 +60,40 @@ fun ResultScreen(
             .padding(horizontal = 30.dp),
         Alignment.Center
     ) {
-        state.let {
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(Color.Yellow),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(
-                        text = "${it.baseAmount.separate()} ${it.baseValute.code}",
-                        fontSize = 22.sp,
-                        modifier = Modifier.padding(vertical = 20.dp)
-                    )
-                    Text(text = "=", fontSize = 24.sp)
-                    Text(
-                        text = "${it.resultAmount} ${it.resultValute.code}",
-                        fontSize = 22.sp,
-                        modifier = Modifier.padding(vertical = 20.dp)
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.rate_on_date,
-                            it.date,
-                            it.crossRate,
-                            it.baseValute.code,
-                            it.resultValute.nominal,
-                            it.resultValute.name
-                        ),
-                        fontSize = 8.sp,
-                        modifier = Modifier.padding(bottom = 10.dp)
-                    )
-                }
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color.Yellow)
+                    .padding(horizontal = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = "${state.baseAmount.separate()} ${state.baseValute.code}",
+                    fontSize = 22.sp,
+                    modifier = Modifier.padding(vertical = 20.dp),
+                )
+                Text(
+                    text = "=", fontSize = 24.sp
+                )
+                Text(
+                    text = "${state.resultAmount} ${state.resultValute.code}",
+                    fontSize = 22.sp,
+                    modifier = Modifier.padding(vertical = 20.dp),
+                )
+                Text(
+                    text = stringResource(
+                        R.string.rate_on_date,
+                        state.date,
+                        state.crossRate,
+                        state.baseValute.code,
+                        state.resultValute.nominal,
+                        state.resultValute.name
+                    ),
+                    fontSize = 11.sp,
+                    modifier = Modifier.padding(bottom = 10.dp),
+                )
             }
         }
     }

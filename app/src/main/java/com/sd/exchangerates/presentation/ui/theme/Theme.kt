@@ -17,20 +17,30 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = Pink80,
 )
 
+//private val LightColorScheme = lightColorScheme(
+//    primary = Purple40,
+//    secondary = PurpleGrey40,
+//    tertiary = Pink40
+//
+//    /* Other default colors to override
+//    background = Color(0xFFFFFBFE),
+//    surface = Color(0xFFFFFBFE),
+//    onPrimary = Color.White,
+//    onSecondary = Color.White,
+//    onTertiary = Color.White,
+//    onBackground = Color(0xFF1C1B1F),
+//    onSurface = Color(0xFF1C1B1F),
+//    */
+//)
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = Color.Yellow,          // фон кнопок (swap, refresh, change)
+    onPrimary = Color.Black,         // цвет текста на кнопках
+    background = Color.LightGray,    // фон экрана
+    onBackground = Color.Black,      // основной текст
+    surface = Color.LightGray,       // фон поверхностей (TextField и т.д.)
+    onSurface = Color.Black,         // текст на поверхностях
+    surfaceVariant = Color.LightGray,
+    onSurfaceVariant = Color.Black,
 )
 
 @Composable
@@ -39,16 +49,16 @@ fun ExchangeRatesTheme(
 ) {
     val colorScheme = LightColorScheme
 
-    val view = LocalView.current
-    if (!view.isInEditMode) {
-        SideEffect {
-            val activity = view.context as Activity
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                activity.window.navigationBarColor = Color.Black.toArgb()
-                activity.window.statusBarColor = Color.Black.toArgb()
-            }
-        }
-    }
+//    val view = LocalView.current
+//    if (!view.isInEditMode) {
+//        SideEffect {
+//            val activity = view.context as Activity
+//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//                activity.window.navigationBarColor = Color.Black.toArgb()
+//                activity.window.statusBarColor = Color.Black.toArgb()
+//            }
+//        }
+//    }
 
     MaterialTheme(
         colorScheme = colorScheme,

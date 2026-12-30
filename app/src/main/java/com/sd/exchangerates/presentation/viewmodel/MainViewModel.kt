@@ -45,11 +45,8 @@ class MainViewModel @Inject constructor(
         getData()
         viewModelScope.launch {
             snapshotFlow { amountFieldState.text.toString() }
-                .collect { rawText ->
-                    // rawText — только цифры, без пробелов
-                //    val amount = rawText.toLongOrNull() ?: 0L
-                    _state.update { it.copy(baseAmount = rawText) }
-                        //        validateAmount(rawText)
+                .collect { text ->
+                    _state.update { it.copy(baseAmount = text) }
                 }
         }
     }
@@ -89,7 +86,7 @@ class MainViewModel @Inject constructor(
         }
     }
 
-    private fun getData(force:Boolean = false) {
+    private fun getData(force: Boolean = false) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true) }
             val rateResponse: RateResponse? = getAllCurrenciesUseCase(force)
@@ -121,7 +118,15 @@ class MainViewModel @Inject constructor(
         val base = _state.value.baseValute
         val result = _state.value.resultValute
         val crossRate = (result.nominal * base.value) / result.value
-        _state.update { it.copy(baseValute = result, resultValute = base, crossRate = crossRate) }
+        _state.update {
+            it.copy(
+                baseValute = result,
+                resultValute = base,
+                crossRate = crossRate,
+                textBaseValute = BASE_STRING,
+                textResultValute = BASE_STRING
+            )
+        }
     }
 
     private fun setTextBaseValute(text: String) {
@@ -209,7 +214,8 @@ class MainViewModel @Inject constructor(
 
     private fun changeBaseMenuVisibility(isVisible: Boolean, cleanEditText: Boolean) {
         val baseText = if (cleanEditText) BASE_STRING else _state.value.textBaseValute
-        val baseValutes = if (cleanEditText) _state.value.allCurrency else _state.value.allBaseCurrency
+        val baseValutes =
+            if (cleanEditText) _state.value.allCurrency else _state.value.allBaseCurrency
         _state.update {
             it.copy(
                 isBaseValuteMenuVisible = isVisible,
@@ -221,7 +227,8 @@ class MainViewModel @Inject constructor(
 
     private fun changeResultMenuVisibility(isVisible: Boolean, cleanEditText: Boolean) {
         val resultText = if (cleanEditText) BASE_STRING else _state.value.textResultValute
-        val resultValutes = if (cleanEditText) _state.value.allCurrency else _state.value.allResultCurrency
+        val resultValutes =
+            if (cleanEditText) _state.value.allCurrency else _state.value.allResultCurrency
         _state.update {
             it.copy(
                 isResultValuteMenuVisible = isVisible,
